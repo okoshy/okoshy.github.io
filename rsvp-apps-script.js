@@ -6,7 +6,7 @@
  *    and keep SHEET_NAME in sync below).
  * 2. Put this exact header row in row 1, starting at A1:
  *
- *    timestamp | name | email | attending | partySize | guestNames | dietary | transportation | notes
+ *    timestamp | name | email | attending | partySize | guestNames | dietary | busToVenue | busFromVenue | notes
  *
  * 3. Extensions → Apps Script, paste this file, Save.
  * 4. Deploy → New deployment → Web app
@@ -14,17 +14,22 @@
  *      - Who has access: Anyone
  * 5. Copy the web app URL into GOOGLE_SCRIPT_URL in rsvp.html.
  *
- * Adding the bus question later (if the sheet already exists):
- *    Insert a column whose header is exactly `transportation`
- *    (same spelling/casing as the form field). Place it next to the other
- *    RSVP fields; the script maps by header name, not by column letter.
- *    Existing rows can stay blank. New responses will write one of:
- *      - Bus from Florence
- *      - Own transportation
- *      - (blank, if the guest declined)
+ * Transportation columns (both required when the guest is attending):
+ *    busToVenue    — Bus  | Own | (blank if declined)
+ *    busFromVenue  — Bus  | Own | (blank if declined)
  *
- * Optional data validation on the transportation column:
- *    List of items → Bus from Florence,Own transportation
+ *    Both ways:            busToVenue = Bus  AND busFromVenue = Bus
+ *    To the venue only:    busToVenue = Bus  AND busFromVenue = Own
+ *    Return only:          busToVenue = Own  AND busFromVenue = Bus
+ *    Own both ways:        busToVenue = Own  AND busFromVenue = Own
+ *
+ * If you already created a single `transportation` column from the earlier
+ * version: rename or delete it, then add `busToVenue` and `busFromVenue`.
+ * The script maps by header name, not column letter. Existing rows can
+ * stay blank.
+ *
+ * Optional data validation on each bus column:
+ *    List of items → Bus,Own
  */
 
 const SHEET_NAME = 'RSVPs';

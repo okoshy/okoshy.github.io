@@ -266,7 +266,7 @@
     <div class="container">
         <header>
             <h1>RSVP</h1>
-            <p class="lede">Please let us know if you’ll be there — and how you’d like to get from Florence to the venue.</p>
+            <p class="lede">Please let us know if you’ll be there — and whether you’d like the bus to the venue, back to Florence, or both.</p>
         </header>
 
         <form id="rsvp-form" class="rsvp-form" novalidate>
@@ -297,7 +297,7 @@
             <div id="attending-details" hidden>
                 <div class="form-group">
                     <label for="partySize">Number in your party</label>
-                    <span class="hint">Including you. We’ll use this for seating and bus seats.</span>
+                    <span class="hint">Including you. We’ll use this for seating and bus seats in each direction.</span>
                     <input type="number" id="partySize" name="partySize" min="1" max="10" step="1" value="1">
                 </div>
 
@@ -313,21 +313,42 @@
                 </div>
 
                 <fieldset class="form-group">
-                    <legend>Transportation from Florence</legend>
-                    <span class="hint">We’re arranging a bus from Florence to the venue. Please tell us whether you’d like a seat, or if you’ll get there on your own.</span>
+                    <legend>To the venue</legend>
+                    <span class="hint">We’re arranging a bus from Florence to the venue.</span>
                     <div class="choice-list">
                         <label class="choice">
-                            <input type="radio" name="transportation" value="Bus from Florence">
+                            <input type="radio" name="busToVenue" value="Bus">
                             <span class="choice-copy">
                                 <strong>Bus from Florence</strong>
                                 <span>Please reserve seats on the bus to the venue</span>
                             </span>
                         </label>
                         <label class="choice">
-                            <input type="radio" name="transportation" value="Own transportation">
+                            <input type="radio" name="busToVenue" value="Own">
                             <span class="choice-copy">
                                 <strong>Own transportation</strong>
-                                <span>We’ll make our own way to the venue</span>
+                                <span>We’ll get to the venue on our own</span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-group">
+                    <legend>Back to Florence</legend>
+                    <span class="hint">The same bus will return from the venue to Florence. Tell us if you’d like a seat on the way back, even if you’re getting there on your own — or skip it if you’re only riding one way.</span>
+                    <div class="choice-list">
+                        <label class="choice">
+                            <input type="radio" name="busFromVenue" value="Bus">
+                            <span class="choice-copy">
+                                <strong>Bus back to Florence</strong>
+                                <span>Please reserve seats on the return bus</span>
+                            </span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="busFromVenue" value="Own">
+                            <span class="choice-copy">
+                                <strong>Own transportation</strong>
+                                <span>We’ll get back from the venue on our own</span>
                             </span>
                         </label>
                     </div>
@@ -345,7 +366,7 @@
 
         <div id="success" class="success" hidden>
             <h2>Thank you</h2>
-            <p>We’ve received your RSVP. If you asked for the bus from Florence, we’ll follow up with pickup details closer to the day.</p>
+            <p>We’ve received your RSVP. If you asked for the bus either way, we’ll follow up with pickup and return details closer to the day.</p>
         </div>
 
         <footer>
@@ -364,7 +385,7 @@
         const statusEl = document.getElementById('form-status');
         const successEl = document.getElementById('success');
         const partySize = document.getElementById('partySize');
-        const transportInputs = () => Array.from(document.querySelectorAll('input[name="transportation"]'));
+        const transportInputs = () => Array.from(document.querySelectorAll('input[name="busToVenue"], input[name="busFromVenue"]'));
 
         function attendingValue() {
             const checked = document.querySelector('input[name="attending"]:checked');
@@ -416,7 +437,8 @@
                 data.set('partySize', '');
                 data.set('guestNames', '');
                 data.set('dietary', '');
-                data.set('transportation', '');
+                data.set('busToVenue', '');
+                data.set('busFromVenue', '');
             }
 
             submitBtn.disabled = true;
