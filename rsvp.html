@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif;
+            line-height: 1.6;
+            color: #4A484A;
+            background-color: #FFFAEF;
+            margin: 0;
+            padding: 0;
+            font-size: 19px;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            margin: 2rem 0 2.5rem;
+            text-align: center;
+            border-bottom: 1px solid #BFD8BD;
+            padding-bottom: 1.4rem;
+        }
+
+        header h1 {
+            font-weight: normal;
+            margin: 0;
+            font-size: 2.3rem;
+            letter-spacing: 0.08em;
+            color: #6A8D73;
+        }
+
+        .lede {
+            margin: 0.8rem auto 0;
+            max-width: 28em;
+            color: #6b686b;
+            font-size: 1.15rem;
+        }
+
+        h2 {
+            font-weight: normal;
+            font-size: 1.7rem;
+            margin: 0 0 0.6rem;
+            color: #6A8D73;
+            text-align: center;
+        }
+
+        h2:after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 1px;
+            background-color: #BFD8BD;
+            margin: 0.8rem auto 1.4rem;
+        }
+
+        p {
+            margin: 0 0 1.4rem;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #8C7284;
+            text-decoration: none;
+            border-bottom: 1px dotted #D8BFD8;
+            padding-bottom: 1px;
+        }
+
+        .rsvp-form {
+            margin: 1rem 0 2rem;
+            background-color: rgba(191, 216, 189, 0.12);
+            padding: 2rem;
+            border: 1px solid #BFD8BD;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        fieldset.form-group {
+            border: 0;
+            padding: 0;
+            margin: 0 0 1.5rem;
+            min-width: 0;
+        }
+
+        label,
+        legend {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #6A8D73;
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        .hint {
+            display: block;
+            margin: -0.15rem 0 0.7rem;
+            color: #888;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #D1D1C7;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: white;
+            box-sizing: border-box;
+            color: #4A484A;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #BFD8BD;
+            box-shadow: 0 0 0 2px rgba(191, 216, 189, 0.2);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .choice-list {
+            display: grid;
+            gap: 0.7rem;
+        }
+
+        .choice {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 0;
+            padding: 0.9rem 1rem;
+            background: #fff;
+            border: 1px solid #D1D1C7;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #4A484A;
+            font-weight: 400;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .choice:hover {
+            border-color: #BFD8BD;
+        }
+
+        .choice:has(input:checked) {
+            border-color: #6A8D73;
+            background: rgba(191, 216, 189, 0.18);
+            box-shadow: 0 0 0 1px #6A8D73;
+        }
+
+        .choice input {
+            width: auto;
+            margin-top: 0.35rem;
+            accent-color: #6A8D73;
+            flex-shrink: 0;
+        }
+
+        .choice-copy {
+            display: block;
+        }
+
+        .choice-copy strong {
+            display: block;
+            font-weight: 500;
+            color: #4A484A;
+        }
+
+        .choice-copy span {
+            display: block;
+            color: #777;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        #attending-details[hidden] {
+            display: none;
+        }
+
+        button {
+            background-color: #AA6F8E;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.6rem;
+            font-family: inherit;
+            font-size: 1.05rem;
+            letter-spacing: 0.03em;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #8C7284;
+        }
+
+        button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .status {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .status.error {
+            display: block;
+            background: rgba(170, 111, 142, 0.12);
+            border: 1px solid #AA6F8E;
+            color: #8C7284;
+        }
+
+        .success {
+            text-align: center;
+            padding: 2.5rem 1rem 1rem;
+        }
+
+        .success p {
+            max-width: 28em;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #BFD8BD;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body { font-size: 18px; }
+            .container { padding: 1.5rem; }
+            header h1 { font-size: 1.8rem; }
+            .rsvp-form { padding: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RSVP</h1>
+            <p class="lede">Please let us know if you’ll be there — and whether you’d like the bus to the venue, back to Florence, or both.</p>
+        </header>
+
+        <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="form-group">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+
+            <fieldset class="form-group">
+                <legend>Will you be attending?</legend>
+                <div class="choice-list">
+                    <label class="choice">
+                        <input type="radio" name="attending" value="Yes" required>
+                        <span class="choice-copy"><strong>Joyfully accepts</strong></span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="attending" value="No" required>
+                        <span class="choice-copy"><strong>Regretfully declines</strong></span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div id="attending-details" hidden>
+                <div class="form-group">
+                    <label for="partySize">Number in your party</label>
+                    <span class="hint">Including you. We’ll use this for seating and bus seats in each direction.</span>
+                    <input type="number" id="partySize" name="partySize" min="1" max="10" step="1" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="guestNames">Others in your party</label>
+                    <span class="hint">Full names, if you’re responding for more than yourself.</span>
+                    <input type="text" id="guestNames" name="guestNames" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="dietary">Dietary restrictions</label>
+                    <input type="text" id="dietary" name="dietary" placeholder="None">
+                </div>
+
+                <fieldset class="form-group">
+                    <legend>To the venue</legend>
+                    <span class="hint">We’re arranging a bus from Florence to the venue.</span>
+                    <div class="choice-list">
+                        <label class="choice">
+                            <input type="radio" name="busToVenue" value="Bus">
+                            <span class="choice-copy">
+                                <strong>Bus from Florence</strong>
+                                <span>Please reserve seats on the bus to the venue</span>
+                            </span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="busToVenue" value="Own">
+                            <span class="choice-copy">
+                                <strong>Own transportation</strong>
+                                <span>We’ll get to the venue on our own</span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-group">
+                    <legend>Back to Florence</legend>
+                    <span class="hint">The same bus will return from the venue to Florence. Tell us if you’d like a seat on the way back, even if you’re getting there on your own — or skip it if you’re only riding one way.</span>
+                    <div class="choice-list">
+                        <label class="choice">
+                            <input type="radio" name="busFromVenue" value="Bus">
+                            <span class="choice-copy">
+                                <strong>Bus back to Florence</strong>
+                                <span>Please reserve seats on the return bus</span>
+                            </span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="busFromVenue" value="Own">
+                            <span class="choice-copy">
+                                <strong>Own transportation</strong>
+                                <span>We’ll get back from the venue on our own</span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Anything else we should know?</label>
+                <textarea id="notes" name="notes"></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn">Send RSVP</button>
+            <div id="form-status" class="status" role="alert"></div>
+        </form>
+
+        <div id="success" class="success" hidden>
+            <h2>Thank you</h2>
+            <p>We’ve received your RSVP. If you asked for the bus either way, we’ll follow up with pickup and return details closer to the day.</p>
+        </div>
+
+        <footer>
+            <p><a href="/">oliviakoshy.com</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Paste the Google Apps Script web app URL here after you deploy it.
+        // Spreadsheet header row must match the form field names below.
+        const GOOGLE_SCRIPT_URL = '';
+
+        const form = document.getElementById('rsvp-form');
+        const attendingDetails = document.getElementById('attending-details');
+        const submitBtn = document.getElementById('submit-btn');
+        const statusEl = document.getElementById('form-status');
+        const successEl = document.getElementById('success');
+        const partySize = document.getElementById('partySize');
+        const transportInputs = () => Array.from(document.querySelectorAll('input[name="busToVenue"], input[name="busFromVenue"]'));
+
+        function attendingValue() {
+            const checked = document.querySelector('input[name="attending"]:checked');
+            return checked ? checked.value : '';
+        }
+
+        function syncAttendingUi() {
+            const isYes = attendingValue() === 'Yes';
+            attendingDetails.hidden = !isYes;
+            partySize.required = isYes;
+            transportInputs().forEach((input) => {
+                input.required = isYes;
+                if (!isYes) input.checked = false;
+            });
+        }
+
+        document.querySelectorAll('input[name="attending"]').forEach((input) => {
+            input.addEventListener('change', syncAttendingUi);
+        });
+        syncAttendingUi();
+
+        function showError(message) {
+            statusEl.className = 'status error';
+            statusEl.textContent = message;
+        }
+
+        function clearError() {
+            statusEl.className = 'status';
+            statusEl.textContent = '';
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            clearError();
+
+            if (!form.reportValidity()) {
+                showError('Please fill in the required fields.');
+                return;
+            }
+
+            if (!GOOGLE_SCRIPT_URL) {
+                console.warn('Set GOOGLE_SCRIPT_URL in rsvp.html to your Apps Script web app URL.');
+                showError('RSVPs are not being collected yet. Please try again later, or email us directly.');
+                return;
+            }
+
+            const data = new FormData(form);
+            if (attendingValue() !== 'Yes') {
+                data.set('partySize', '');
+                data.set('guestNames', '');
+                data.set('dietary', '');
+                data.set('busToVenue', '');
+                data.set('busFromVenue', '');
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending…';
+
+            try {
+                // no-cors is required for Google Apps Script web apps in the browser.
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: data
+                });
+                form.hidden = true;
+                successEl.hidden = false;
+            } catch (error) {
+                showError('Something went wrong sending your RSVP. Please try again, or email us directly.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send RSVP';
+            }
+        });
+    </script>
+</body>
+</html>
